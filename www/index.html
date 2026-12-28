@@ -1,1 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Pro Calc</title>
+<style>
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+  }
 
+  /* ===== INDUSTRIAL MONOCHROME NEUMORPHISM (Braun / Tactile Ceramic Light) ===== */
+  [data-theme="light"] {
+    --bg: #ECECE8;
+    --bg-tl: #F6F6F3;
+    --bg-br: #E0E0DA;
+    --surface: #F0F0EC;
+    --surface-press: #E3E3DD;
+    --disc: #BFC2C2;
+    --disc-rim: #D5D8D8;
+    --hub: #0E0F11;
+    --hub-text: #F5F5F2;
+    --ink: #111214;
+    --ink-soft: #4A4D52;
+    --muted: #767A80;
+    --hair: #2A2C2F;
+    --hair-soft: rgba(17, 18, 20, 0.14);
+    --bead-a: #4A4D50;
+    --bead-b: #131416;
+    --sh-dark: rgba(0, 0, 0, 0.17);
+    --sh-deep: rgba(0, 0, 0, 0.25);
+    --sh-light: rgba(255, 255, 255, 0.88);
+    --btn-solid-bg: #0E0F11;
+    --btn-solid-fg: #F5F5F2;
+    --btn-solid-sh: 5px 8px 16px rgba(0, 0, 0, 0.28), -2px -2px 6px rgba(255, 255, 255, 0.5);
+    --ring-sh: 5px 7px 14px rgba(0, 0, 0, 0.15), -3px -3px 8px rgba(255, 255, 255, 0.82);
+    --ring-in: inset 3px 4px 8px rgba(0, 0, 0, 0.14), inset -2px -2px 6px rgba(255, 255, 255, 0.78);
+    --key-op-bg: #DFDFD9;
+    --menu-bg: #EFEFEB;
+    --scrim: rgba(17, 18, 20, 0.32);
+    --danger: #B91C1C;
+  }
+
+  /* ===== OBSIDIAN MATTE DARK MODE ===== */
+  [data-theme="dark"] {
+    --bg: #141517;
+    --bg-tl: #1D1F23;
+    --bg-br: #0E0F10;
+    --surface: #1A1B1E;
+    --surface-press: #111214;
+    --disc: #2B2E33;
+    --disc-rim: #3A3D43;
+    --hub: #F2F2EE;
+    --hub-text: #111214;
+    --ink: #F2F2EE;
+    --ink-soft: #B4B7BC;
+    --muted: #7C8087;
+    --hair: #D4D6DA;
+    --hair-soft: rgba(255, 255, 255, 0.12);
+    --bead-a: #FFFFFF;
+    --bead-b: #A8ACB2;
+    --sh-dark: rgba(0, 0, 0, 0.62);
+    --sh-deep: rgba(0, 0, 0, 0.76);
+    --sh-light: rgba(255, 255, 255, 0.055);
+    --btn-solid-bg: #F2F2EE;
+    --btn-solid-fg: #111214;
+    --btn-solid-sh: 5px 8px 18px rgba(0, 0, 0, 0.68), -2px -2px 6px rgba(255, 255, 255, 0.06);
+    --ring-sh: 5px 7px 14px rgba(0, 0, 0, 0.62), -3px -3px 8px rgba(255, 255, 255, 0.05);
+    --ring-in: inset 3px 4px 8px rgba(0, 0, 0, 0.65), inset -2px -2px 6px rgba(255, 255, 255, 0.04);
+    --key-op-bg: #23252A;
+    --menu-bg: #18191C;
+    --scrim: rgba(0, 0, 0, 0.6);
+    --danger: #F87171;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    overflow: hidden;
+    transition: background 0.35s var(--ease), color 0.35s var(--ease);
+  }
+
+  input, select {
+    font-family: var(--font);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .bg-field {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(85% 60% at 6% 4%, var(--bg-tl) 0%, transparent 62%),
+      radial-gradient(80% 60% at 96% 96%, var(--bg-br) 0%, transparent 66%),
+      var(--bg);
+    transition: background 0.35s var(--ease);
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100vw;
+    max-width: 480px;
+    margin: 0 auto;
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 20px 4px;
+    height: 46px;
+    flex-shrink: 0;
+  }
+  .top-left-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px 6px 0;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .top-left-btn:active { opacity: 0.55; }
+  .top-left-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .top-mid-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--hair-soft);
+    background: var(--surface);
+    box-shadow: var(--ring-sh);
+  }
+  .mode-dot {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.22s var(--ease);
+  }
+  .mode-dot.active {
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-fg);
+    box-shadow: 2px 3px 8px var(--sh-dark);
+  }
+
+  .burger-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0;
+    cursor: pointer;
+  }
+  .burger-btn:active { opacity: 0.55; }
+  .burger-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+
+  /* ===== VIEWS ===== */
+  .view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+  }
+  .view.active {
+    display: flex;
+    animation: viewFade 0.24s var(--ease);
+  }
+  @keyframes viewFade {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  /* ===== VIEW 1: STANDARD PRO CALC ===== */
+  .calc-display {
+    padding: 8px 22px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    min-height: 102px;
+    max-height: 190px;
+    cursor: pointer;
+  }
+  .expr-line {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.01em;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .expr-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mem-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-fg);
+    display: none;
+    flex-shrink: 0;
+  }
+  .mem-badge.show { display: inline-block; }
+
+  .result-line {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: font-size 0.12s ease;
+  }
+  .live-preview-line {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    min-height: 18px;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .copy-hint {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.72;
+  }
+
+  .quick-strip {
+    padding: 4px 22px 10px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 2px;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .tax-chip {
+    border: 1px solid var(--hair-soft);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 2px 3px 7px var(--sh-dark), -2px -2px 5px var(--sh-light);
+    transition: transform 0.12s var(--spring), box-shadow 0.12s ease, background 0.15s ease;
+  }
+  .tax-chip:active { transform: scale(0.93); box-shadow: var(--ring-in); }
+  .tax-chip.dark {
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-fg);
+    border-color: transparent;
+  }
+
+  /* Hairline Bead Slider */
+  .bead-slider-wrap { width: 100%; padding: 2px 0; }
+  .bead-slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+  .bead-track {
+    position: relative;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .bead-rail {
+    position: relative;
+    width: 100%;
+    height: 1.5px;
+    background: var(--hair);
+    border-radius: 999px;
+    opacity: 0.72;
+  }
+  .bead-fill {
+    position: absolute;
+    left: 0;
+    top: -0.75px;
+    height: 3px;
+    background: var(--ink);
+    border-radius: 999px;
+    width: 0%;
+  }
+  .bead-sphere {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 32% 30%, var(--bead-a) 0%, var(--bead-b) 72%);
+    box-shadow: 4px 6px 11px var(--sh-deep), -1px -1px 3px rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+    will-change: left;
+  }
+
+  .mem-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 0 22px 8px;
+    flex-shrink: 0;
+  }
+  .mem-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 0;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .mem-btn:active { color: var(--ink); background: var(--surface-press); }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px 13px;
+    padding: 2px 22px 8px;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  .k {
+    position: relative;
+    height: clamp(54px, 7.8dvh, 70px);
+    border-radius: 999px;
+    border: 1px solid var(--hair-soft);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 23px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--ring-sh);
+    transition: transform 0.1s var(--spring), box-shadow 0.1s ease, background 0.15s ease;
+    will-change: transform;
+  }
+  .k:active {
+    transform: scale(0.93);
+    background: var(--surface-press);
+    box-shadow: var(--ring-in);
+  }
+  .k.op {
+    background: var(--key-op-bg);
+    font-size: 25px;
+    font-weight: 500;
+  }
+  .k.fn {
+    color: var(--ink-soft);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .k.fn.clear { color: var(--danger); }
+  .k.eq {
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-fg);
+    border-color: transparent;
+    font-size: 28px;
+    font-weight: 500;
+    box-shadow: var(--btn-solid-sh);
+  }
+  .k.eq:active { transform: scale(0.92); opacity: 0.92; }
+  .k svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ===== VIEW 2: SIGNATURE ROTARY DIAL ===== */
+  .dial-header { padding: 8px 24px 2px; flex-shrink: 0; }
+  .dial-sub-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dial-base-edit {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .dial-big-val {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    cursor: pointer;
+  }
+
+  .dial-pills {
+    display: flex;
+    gap: 6px;
+    padding: 8px 22px 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+  }
+  .dial-pills::-webkit-scrollbar { display: none; }
+
+  .rotary-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    padding: 0 12px;
+    position: relative;
+  }
+  .rotary-svg {
+    width: min(296px, 76vw);
+    height: min(296px, 76vw);
+    overflow: visible;
+    touch-action: none;
+    cursor: grab;
+  }
+  .rotary-svg:active { cursor: grabbing; }
+
+  .dial-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 2px 22px 10px;
+    flex-shrink: 0;
+  }
+  .bd-cell {
+    padding: 7px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--hair-soft);
+    background: var(--surface);
+    text-align: center;
+  }
+  .bd-lbl {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .bd-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  .dial-slider-zone { padding: 0 24px 12px; flex-shrink: 0; }
+
+  .hw-transport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 4px 20px 10px;
+    flex-shrink: 0;
+  }
+  .hw-sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.2px solid var(--hair);
+    background: var(--surface);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 5px 7px 14px var(--sh-dark), -2px -2px 6px var(--sh-light);
+    transition: transform 0.12s var(--spring), box-shadow 0.12s ease;
+  }
+  .hw-sm:active { transform: scale(0.91); box-shadow: var(--ring-in); }
+  .hw-center {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: none;
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--btn-solid-sh);
+    transition: transform 0.12s var(--spring);
+  }
+  .hw-center:active { transform: scale(0.92); }
+  .hw-center svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ===== VIEW 3: UNIT & FABRIC CONVERTER ===== */
+  .conv-wrap {
+    padding: 10px 22px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    overflow-y: auto;
+  }
+  .conv-card {
+    background: var(--surface);
+    border: 1px solid var(--hair-soft);
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: var(--ring-sh);
+  }
+  .conv-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .conv-select {
+    border: 1px solid var(--hair-soft);
+    background: var(--key-op-bg);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    outline: none;
+  }
+  .conv-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  .swap-mid { align-self: center; margin: -6px 0; z-index: 2; }
+
+  /* ===== SLIDE DRAWER: SETTINGS & HISTORY TAPE ===== */
+  .drawer-bg {
+    position: fixed;
+    inset: 0;
+    background: var(--scrim);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .drawer-bg.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    width: min(320px, 86vw);
+    height: 100%;
+    background: var(--menu-bg);
+    padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    box-shadow: -8px 0 32px var(--sh-deep);
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.3s var(--ease);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .drawer-bg.open .drawer { transform: translate3d(0, 0, 0); }
+  .d-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .d-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .d-sec {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 14px 0 8px;
+  }
+  .set-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--hair-soft);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .set-row:last-child { border-bottom: none; }
+
+  .mono-tgl {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1.2px solid var(--hair);
+    background: var(--surface);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.25s ease;
+  }
+  .mono-tgl::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, var(--bead-a), var(--bead-b));
+    box-shadow: 2px 3px 6px var(--sh-dark);
+    transition: transform 0.28s var(--spring);
+  }
+  .mono-tgl.on {
+    background: var(--btn-solid-bg);
+    border-color: var(--btn-solid-bg);
+  }
+  .mono-tgl.on::after {
+    transform: translate3d(24px, 0, 0);
+    background: var(--btn-solid-fg);
+  }
+
+  .hist-item {
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--hair-soft);
+    background: var(--surface);
+    margin-bottom: 8px;
+    cursor: pointer;
+    box-shadow: 3px 4px 10px var(--sh-dark), -2px -2px 5px var(--sh-light);
+  }
+  .hist-item:active { transform: scale(0.98); }
+  .h-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+  .h-expr { font-size: 12px; color: var(--ink-soft); word-break: break-all; }
+  .h-res { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+  .toast {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translate3d(-50%, -24px, 0);
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-fg);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: var(--btn-solid-sh);
+    transition: opacity 0.18s ease, transform 0.24s var(--ease);
+    z-index: 250;
+  }
+  .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--scrim);
+    z-index: 150;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 320px;
+    background: var(--menu-bg);
+    border-radius: 22px;
+    border: 1px solid var(--hair-soft);
+    padding: 18px;
+    box-shadow: 10px 14px 36px var(--sh-deep);
+  }
+  .modal input {
+    width: 100%;
+    border: 1.2px solid var(--hair);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    margin: 10px 0 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-field"></div>
+<div class="toast" id="toast"></div>
+
+<div class="app">
+  <!-- Minimal Industrial Header -->
+  <div class="top-bar">
+    <button class="top-left-btn" id="topLeftBtn" onclick="onTopLeft()">
+      <svg id="topLeftIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span id="topLeftLbl">Tape</span>
+    </button>
+
+    <div class="top-mid-tabs">
+      <button class="mode-dot active" id="tabCalc" onclick="setMode('calc')">Calc</button>
+      <button class="mode-dot" id="tabDial" onclick="setMode('dial')">Dial</button>
+      <button class="mode-dot" id="tabConv" onclick="setMode('conv')">Unit</button>
+    </div>
+
+    <button class="burger-btn" onclick="openDrawer('menu')" title="Menu & Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+
+  <!-- ========== VIEW 1: STANDARD PRO CALCULATOR ========== -->
+  <div class="view active" id="viewCalc">
+    <div class="calc-display" onclick="copyCurrentResult()">
+      <div class="expr-line">
+        <span class="expr-text" id="exprText">Ready</span>
+        <span class="mem-badge" id="memBadge">M</span>
+      </div>
+      <div class="result-line" id="resultLine">0</div>
+      <div class="live-preview-line">
+        <span id="livePreview"></span>
+        <span class="copy-hint">Tap to copy</span>
+      </div>
+    </div>
+
+    <div class="quick-strip">
+      <div class="chip-row">
+        <button class="tax-chip" onclick="quickTax(5, 1)">+5%</button>
+        <button class="tax-chip" onclick="quickTax(12, 1)">+12%</button>
+        <button class="tax-chip" onclick="quickTax(18, 1)">+18%</button>
+        <button class="tax-chip" onclick="quickTax(5, -1)">−5%</button>
+        <button class="tax-chip" onclick="quickTax(10, -1)">−10%</button>
+        <button class="tax-chip dark" onclick="sendToDial()">Dial →</button>
+      </div>
+      <div class="bead-slider-wrap">
+        <div class="bead-slider-labels">
+          <span id="calcSliderLbl">Quick GST Scrub: 0%</span>
+          <span id="calcSliderOut" style="cursor:pointer;text-decoration:underline;text-underline-offset:2px;"></span>
+        </div>
+        <div class="bead-track" id="calcBeadTrack">
+          <div class="bead-rail"><div class="bead-fill" id="calcBeadFill"></div></div>
+          <div class="bead-sphere" id="calcBeadKnob"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mem-row">
+      <button class="mem-btn" onclick="memOp('MC')">MC</button>
+      <button class="mem-btn" onclick="memOp('MR')">MR</button>
+      <button class="mem-btn" onclick="memOp('M+')">M+</button>
+      <button class="mem-btn" onclick="memOp('M-')">M−</button>
+      <button class="mem-btn" onclick="toggleParens()">( )</button>
+    </div>
+
+    <div class="keypad">
+      <button class="k fn clear" onclick="clearAll()">C</button>
+      <button class="k fn" onclick="pressOp('%')">%</button>
+      <button class="k fn" id="delKey" onclick="backspace()" aria-label="Backspace">
+        <svg viewBox="0 0 24 24"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/><path d="m17 9-6 6M11 9l6 6"/></svg>
+      </button>
+      <button class="k op" onclick="pressOp('÷')">÷</button>
+
+      <button class="k" onclick="pressDigit('7')">7</button>
+      <button class="k" onclick="pressDigit('8')">8</button>
+      <button class="k" onclick="pressDigit('9')">9</button>
+      <button class="k op" onclick="pressOp('×')">×</button>
+
+      <button class="k" onclick="pressDigit('4')">4</button>
+      <button class="k" onclick="pressDigit('5')">5</button>
+      <button class="k" onclick="pressDigit('6')">6</button>
+      <button class="k op" onclick="pressOp('−')">−</button>
+
+      <button class="k" onclick="pressDigit('1')">1</button>
+      <button class="k" onclick="pressDigit('2')">2</button>
+      <button class="k" onclick="pressDigit('3')">3</button>
+      <button class="k op" onclick="pressOp('+')">+</button>
+
+      <button class="k fn" onclick="toggleSign()">+/−</button>
+      <button class="k" onclick="pressDigit('0')">0</button>
+      <button class="k" onclick="pressDot()">.</button>
+      <button class="k eq" onclick="evaluateFinal()">=</button>
+    </div>
+  </div>
+
+  <!-- ========== VIEW 2: SIGNATURE ROTARY DIAL ========== -->
+  <div class="view" id="viewDial">
+    <div class="dial-header">
+      <div class="dial-sub-title">
+        <span id="dialSubTitle">₹1,000 × 1 • Add GST</span>
+        <button class="dial-base-edit" onclick="openBaseModal()">Edit Base</button>
+      </div>
+      <div class="dial-big-val" id="dialBigVal" onclick="copyDialResult()">₹1,180.00</div>
+    </div>
+
+    <div class="dial-pills">
+      <button class="tax-chip dark" id="dmGstAdd" onclick="setDialMode('gstAdd')">+ GST</button>
+      <button class="tax-chip" id="dmGstSub" onclick="setDialMode('gstSub')">− GST</button>
+      <button class="tax-chip" id="dmDisc" onclick="setDialMode('disc')">Discount</button>
+      <button class="tax-chip" id="dmMargin" onclick="setDialMode('margin')">Profit %</button>
+      <button class="tax-chip" id="dmSplit" onclick="setDialMode('split')">Split</button>
+    </div>
+
+    <div class="rotary-stage">
+      <svg class="rotary-svg" id="rotarySvg" viewBox="0 0 280 280">
+        <defs>
+          <radialGradient id="beadGrad" cx="32%" cy="30%" r="70%">
+            <stop offset="0%" style="stop-color:var(--bead-a)"/>
+            <stop offset="100%" style="stop-color:var(--bead-b)"/>
+          </radialGradient>
+          <filter id="softDrop" x="-30%" y="-30%" width="180%" height="180%">
+            <feDropShadow dx="7" dy="10" stdDeviation="7" flood-color="#000000" flood-opacity="0.24"/>
+          </filter>
+          <filter id="beadDrop" x="-60%" y="-60%" width="240%" height="240%">
+            <feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#000000" flood-opacity="0.34"/>
+          </filter>
+          <filter id="hubDrop" x="-40%" y="-40%" width="200%" height="200%">
+            <feDropShadow dx="4" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.28"/>
+          </filter>
+        </defs>
+
+        <circle cx="132" cy="140" r="90" fill="none" style="stroke:var(--hair);" stroke-width="0.9" opacity="0.55"/>
+        <circle cx="132" cy="140" r="85" style="fill:var(--disc);" filter="url(#softDrop)"/>
+        <circle cx="132" cy="140" r="84" fill="none" style="stroke:var(--disc-rim);" stroke-width="1.2"/>
+
+        <g id="discRotor" transform="rotate(0 132 140)">
+          <line x1="132" y1="62" x2="132" y2="74" style="stroke:var(--ink);" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="132" cy="140" r="68" fill="none" style="stroke:var(--hair);" stroke-width="0.6" stroke-dasharray="2 8" opacity="0.3"/>
+        </g>
+
+        <circle cx="132" cy="140" r="38" style="fill:var(--hub);" filter="url(#hubDrop)"/>
+        <text id="hubMainTxt" x="132" y="136" text-anchor="middle" dominant-baseline="central" style="fill:var(--hub-text);" font-size="18" font-weight="800" font-family="system-ui, sans-serif">18%</text>
+        <text id="hubSubTxt" x="132" y="154" text-anchor="middle" dominant-baseline="central" style="fill:var(--hub-text);" opacity="0.68" font-size="8.5" font-weight="700" letter-spacing="1.2" font-family="system-ui, sans-serif">GST</text>
+
+        <path id="arcOuter" fill="none" style="stroke:var(--hair);" stroke-width="1" opacity="0.85"/>
+        <path id="arcInner" fill="none" style="stroke:var(--hair);" stroke-width="1" opacity="0.85"/>
+        <path id="arcActive" fill="none" style="stroke:var(--ink);" stroke-width="2.4" stroke-linecap="round"/>
+
+        <text x="148" y="21" text-anchor="middle" style="fill:var(--ink);cursor:pointer;" font-size="16" font-weight="800" onclick="event.stopPropagation();stepDial(1)">+</text>
+        <text x="148" y="264" text-anchor="middle" style="fill:var(--ink);cursor:pointer;" font-size="18" font-weight="800" onclick="event.stopPropagation();stepDial(-1)">−</text>
+
+        <circle id="rotaryBead" cx="250" cy="140" r="9.5" fill="url(#beadGrad)" filter="url(#beadDrop)"/>
+      </svg>
+    </div>
+
+    <div class="dial-breakdown">
+      <div class="bd-cell"><div class="bd-lbl" id="bdL1">CGST</div><div class="bd-val" id="bdV1">₹90.00</div></div>
+      <div class="bd-cell"><div class="bd-lbl" id="bdL2">SGST</div><div class="bd-val" id="bdV2">₹90.00</div></div>
+      <div class="bd-cell"><div class="bd-lbl" id="bdL3">Tax Total</div><div class="bd-val" id="bdV3">₹180.00</div></div>
+    </div>
+
+    <div class="dial-slider-zone">
+      <div class="bead-slider-wrap">
+        <div class="bead-slider-labels">
+          <span id="dialSliderMin">Qty: 1 pcs</span>
+          <span id="dialSliderMax">100 pcs</span>
+        </div>
+        <div class="bead-track" id="dialBeadTrack">
+          <div class="bead-rail"><div class="bead-fill" id="dialBeadFill"></div></div>
+          <div class="bead-sphere" id="dialBeadKnob"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hw-transport">
+      <button class="hw-sm" onclick="stepDial(-1)" aria-label="Decrease">−</button>
+      <button class="hw-center" onclick="applyDialToCalc()" aria-label="Apply Result">
+        <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <button class="hw-sm" onclick="stepDial(1)" aria-label="Increase">+</button>
+    </div>
+  </div>
+
+  <!-- ========== VIEW 3: UNIT & FABRIC CONVERTER ========== -->
+  <div class="view" id="viewConv">
+    <div class="conv-wrap">
+      <div class="chip-row" style="padding:2px;">
+        <button class="tax-chip dark" id="ccLen" onclick="setConvCat('length')">Length</button>
+        <button class="tax-chip" id="ccWt" onclick="setConvCat('weight')">Weight</button>
+        <button class="tax-chip" id="ccArea" onclick="setConvCat('area')">Area / Gaz</button>
+        <button class="tax-chip" id="ccTemp" onclick="setConvCat('temp')">Temp</button>
+        <button class="tax-chip" id="ccData" onclick="setConvCat('data')">Data</button>
+      </div>
+
+      <div class="conv-card">
+        <div class="conv-top">
+          <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--muted);">FROM</span>
+          <select class="conv-select" id="convFromUnit" onchange="runConvert()"></select>
+        </div>
+        <input type="number" inputmode="decimal" class="conv-input" id="convFromVal" value="1" oninput="runConvert()">
+      </div>
+
+      <button class="hw-sm swap-mid" onclick="swapConvUnits()" aria-label="Swap units">⇅</button>
+
+      <div class="conv-card" onclick="copyText(document.getElementById('convToVal').textContent)" style="cursor:pointer;">
+        <div class="conv-top">
+          <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--muted);">TO</span>
+          <select class="conv-select" id="convToUnit" onclick="event.stopPropagation()" onchange="runConvert()"></select>
+        </div>
+        <div class="conv-input" id="convToVal">100</div>
+      </div>
+
+      <div class="copy-hint" style="text-align:center;margin-top:4px;">Tap output card to copy</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE DRAWER: SETTINGS & HISTORY TAPE ===== -->
+<div class="drawer-bg" id="drawerBg" onclick="if(event.target===this) closeDrawer()">
+  <div class="drawer">
+    <div class="d-head">
+      <div class="d-title" id="drawerTitle">Settings</div>
+      <button class="hw-sm" style="width:36px;height:36px;font-size:16px;" onclick="closeDrawer()">✕</button>
+    </div>
+
+    <div id="drawerMenuPane">
+      <div class="d-sec">Appearance</div>
+      <div class="set-row">
+        <span>Obsidian Dark Mode</span>
+        <div class="mono-tgl" id="tglDark" onclick="togglePref('dark')"></div>
+      </div>
+      <div class="set-row">
+        <span>Indian Format (1,25,000)</span>
+        <div class="mono-tgl on" id="tglInFmt" onclick="togglePref('inFormat')"></div>
+      </div>
+
+      <div class="d-sec">Feedback</div>
+      <div class="set-row">
+        <span>Mechanical Sound Ticks</span>
+        <div class="mono-tgl on" id="tglSound" onclick="togglePref('sound')"></div>
+      </div>
+      <div class="set-row">
+        <span>Haptic Vibration</span>
+        <div class="mono-tgl on" id="tglHaptic" onclick="togglePref('haptic')"></div>
+      </div>
+
+      <div class="d-sec">Precision</div>
+      <div class="chip-row" style="margin-bottom:8px;">
+        <button class="tax-chip dark" id="prAuto" onclick="setPrecision('auto')">Auto</button>
+        <button class="tax-chip" id="pr0" onclick="setPrecision(0)">0 Dec</button>
+        <button class="tax-chip" id="pr2" onclick="setPrecision(2)">2 Dec</button>
+        <button class="tax-chip" id="pr4" onclick="setPrecision(4)">4 Dec</button>
+      </div>
+
+      <div class="d-sec">Quick Margin Mode</div>
+      <div class="set-row">
+        <span>True Sale Margin (vs Markup)</span>
+        <div class="mono-tgl" id="tglTrueMargin" onclick="togglePref('trueMargin')"></div>
+      </div>
+
+      <div class="d-sec">Tape</div>
+      <button class="tax-chip dark" style="width:100%;padding:11px;font-size:12.5px;" onclick="openDrawer('history')">Open Calculation History</button>
+    </div>
+
+    <div id="drawerHistPane" style="display:none; flex:1; flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:12px;color:var(--muted);font-weight:600;" id="histCount">0 saved</span>
+        <button class="tax-chip" onclick="clearHistory()">Clear All</button>
+      </div>
+      <div id="histList" style="flex:1;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EDIT BASE AMOUNT MODAL ===== -->
+<div class="modal-bg" id="baseModal" onclick="if(event.target===this) closeBaseModal()">
+  <div class="modal">
+    <div style="font-size:15px;font-weight:800;letter-spacing:-0.01em;">Set Base Amount (₹)</div>
+    <input type="number" inputmode="decimal" id="baseInputField" placeholder="e.g. 1000">
+    <div style="display:flex;gap:10px;">
+      <button class="tax-chip" style="flex:1;padding:10px;" onclick="closeBaseModal()">Cancel</button>
+      <button class="tax-chip dark" style="flex:1;padding:10px;" onclick="saveBaseModal()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const prefs = JSON.parse(localStorage.getItem('pc_prefs') || 'null') || {
+    dark: false, inFormat: true, sound: true, haptic: true, precision: 'auto', trueMargin: false
+  };
+  let history = JSON.parse(localStorage.getItem('pc_history') || '[]');
+  let memory = Number(localStorage.getItem('pc_mem') || '0');
+
+  let curMode = 'calc';
+  let expr = '';
+  let justEvaluated = false;
+  let lastResultNum = 0;
+
+  let calcScrubPct = 0;
+
+  let dialMode = 'gstAdd';
+  let dialBase = 1000;
+  let dialVal = 18;
+  let dialQty = 1;
+
+  let audioCtx = null;
+  let lastTickVal = null;
+
+  function savePrefs() { localStorage.setItem('pc_prefs', JSON.stringify(prefs)); }
+  function saveHistory() { localStorage.setItem('pc_history', JSON.stringify(history.slice(0, 100))); }
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function tick(pitch = 680, dur = 0.018, vol = 0.03) {
+    if (prefs.haptic && navigator.vibrate) {
+      try { navigator.vibrate(6); } catch (e) {}
+    }
+    if (!prefs.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(pitch, now);
+      o.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + dur);
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start(now);
+      o.stop(now + dur);
+    } catch (e) {}
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function copyText(txt) {
+    const clean = String(txt || '').trim();
+    if (!clean) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(clean).then(() => toast('Copied ' + clean)).catch(() => fallbackCopy(clean));
+    } else fallbackCopy(clean);
+  }
+  function fallbackCopy(clean) {
+    const ta = document.createElement('textarea');
+    ta.value = clean;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('Copied ' + clean); } catch (e) {}
+    ta.remove();
+  }
+
+  function cleanFloat(n) {
+    if (!isFinite(n)) return NaN;
+    if (Math.abs(n) < 1e-12) return 0;
+    return parseFloat(Number(n).toPrecision(12));
+  }
+
+  function fmtNum(n, forceDec = null) {
+    if (!isFinite(n)) return 'Error';
+    const v = cleanFloat(n);
+    const dec = forceDec !== null ? forceDec : prefs.precision;
+    const loc = prefs.inFormat ? 'en-IN' : 'en-US';
+    if (dec === 'auto' || dec === null) {
+      if (Math.abs(v) >= 1e13) return v.toExponential(4);
+      return v.toLocaleString(loc, { maximumFractionDigits: 8 });
+    }
+    return v.toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function fmtExprDisplay(s) {
+    if (!s) return 'Ready';
+    return s.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+  }
+
+  /* ===== SAFE EXPRESSION PARSER (BODMAS + Proper Unary Minus + Smart A±B% + Implicit *) ===== */
+  function evalExpression(rawExpr) {
+    let s = String(rawExpr || '')
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/−/g, '-')
+      .replace(/,/g, '')
+      .replace(/\s+/g, '');
+    if (!s) return 0;
+
+    const opens = (s.match(/\(/g) || []).length;
+    const closes = (s.match(/\)/g) || []).length;
+    if (opens > closes) s += ')'.repeat(opens - closes);
+
+    while (s.length && /[+\-*/(]$/.test(s)) s = s.slice(0, -1);
+    if (!s) return 0;
+
+    const tokens = [];
+    let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      if (/\d|\./.test(ch)) {
+        let num = '';
+        let dots = 0;
+        while (i < s.length && (/\d/.test(s[i]) || (s[i] === '.' && dots === 0))) {
+          if (s[i] === '.') dots++;
+          num += s[i++];
+        }
+        tokens.push({ t: 'num', v: parseFloat(num) });
+      } else if (ch === '(' || ch === ')' || ch === '+' || ch === '-' || ch === '*' || ch === '/' || ch === '%') {
+        const prev = tokens[tokens.length - 1];
+        if (ch === '(') {
+          if (prev && (prev.t === 'num' || prev.t === 'rp' || prev.t === 'pct')) {
+            tokens.push({ t: 'op', v: '*' });
+          }
+          tokens.push({ t: 'lp', v: '(' });
+        } else if (ch === ')') {
+          tokens.push({ t: 'rp', v: ')' });
+        } else if (ch === '%') {
+          tokens.push({ t: 'pct', v: '%' });
+        } else {
+          tokens.push({ t: 'op', v: ch });
+        }
+        i++;
+      } else {
+        i++;
+      }
+    }
+
+    let pos = 0;
+    function parseAddSub() {
+      let left = parseMulDiv();
+      while (pos < tokens.length && tokens[pos].t === 'op' && (tokens[pos].v === '+' || tokens[pos].v === '-')) {
+        const op = tokens[pos++].v;
+        let isPctRight = false;
+        if (pos + 1 < tokens.length && tokens[pos].t === 'num' && tokens[pos + 1].t === 'pct') {
+          const after = tokens[pos + 2];
+          if (!after || after.t === 'rp' || (after.t === 'op' && (after.v === '+' || after.v === '-'))) {
+            isPctRight = true;
+          }
+        }
+        if (isPctRight) {
+          const pctVal = tokens[pos].v;
+          pos += 2;
+          const delta = left * (pctVal / 100);
+          left = op === '+' ? left + delta : left - delta;
+        } else {
+          const right = parseMulDiv();
+          left = op === '+' ? left + right : left - right;
+        }
+      }
+      return left;
+    }
+
+    function parseMulDiv() {
+      let left = parseUnary();
+      while (pos < tokens.length && tokens[pos].t === 'op' && (tokens[pos].v === '*' || tokens[pos].v === '/')) {
+        const op = tokens[pos++].v;
+        const right = parseUnary();
+        if (op === '/') {
+          if (right === 0) return Infinity;
+          left = left / right;
+        } else {
+          left = left * right;
+        }
+      }
+      return left;
+    }
+
+    function parseUnary() {
+      if (pos < tokens.length && tokens[pos].t === 'op' && tokens[pos].v === '-') {
+        pos++;
+        return -parseUnary();
+      }
+      if (pos < tokens.length && tokens[pos].t === 'op' && tokens[pos].v === '+') {
+        pos++;
+        return parseUnary();
+      }
+      return parsePostfix();
+    }
+
+    function parsePostfix() {
+      let val = parsePrimary();
+      while (pos < tokens.length && tokens[pos].t === 'pct') {
+        pos++;
+        val = val / 100;
+      }
+      return val;
+    }
+
+    function parsePrimary() {
+      if (pos >= tokens.length) return 0;
+      const tk = tokens[pos];
+      if (tk.t === 'num') { pos++; return tk.v; }
+      if (tk.t === 'lp') {
+        pos++;
+        const val = parseAddSub();
+        if (pos < tokens.length && tokens[pos].t === 'rp') pos++;
+        return val;
+      }
+      return 0;
+    }
+
+    return cleanFloat(parseAddSub());
+  }
+
+  function updateCalcScreen() {
+    const resEl = document.getElementById('resultLine');
+    const exprEl = document.getElementById('exprText');
+    const prevEl = document.getElementById('livePreview');
+    const memEl = document.getElementById('memBadge');
+    memEl.classList.toggle('show', memory !== 0);
+    memEl.textContent = 'M ' + fmtNum(memory, 'auto');
+
+    if (!expr) {
+      exprEl.textContent = 'Ready';
+      resEl.textContent = '0';
+      resEl.style.fontSize = '52px';
+      prevEl.textContent = '';
+      updateCalcScrubReadout(0);
+      return;
+    }
+
+    exprEl.textContent = justEvaluated ? expr : fmtExprDisplay(expr);
+
+    const liveVal = evalExpression(expr);
+    if (!isFinite(liveVal)) {
+      resEl.textContent = 'Cannot ÷ 0';
+      resEl.style.fontSize = '38px';
+      prevEl.textContent = '';
+      return;
+    }
+
+    let displayMain = '';
+    if (justEvaluated) {
+      displayMain = fmtNum(lastResultNum);
+      prevEl.textContent = '';
+    } else if (/^-?\d*\.?\d*$/.test(expr)) {
+      const parts = expr.split('.');
+      const intNum = Number(parts[0] || '0');
+      const intStr = parts[0] === '-' ? '-' : intNum.toLocaleString(prefs.inFormat ? 'en-IN' : 'en-US');
+      displayMain = parts.length > 1 ? intStr + '.' + parts[1] : intStr;
+      prevEl.textContent = '';
+    } else {
+      displayMain = fmtExprDisplay(expr);
+      prevEl.textContent = '= ' + fmtNum(liveVal);
+    }
+
+    resEl.textContent = displayMain;
+    const len = displayMain.length;
+    resEl.style.fontSize = len > 16 ? '28px' : (len > 12 ? '34px' : (len > 9 ? '42px' : '52px'));
+    updateCalcScrubReadout(justEvaluated ? lastResultNum : liveVal);
+  }
+
+  function updateCalcScrubReadout(base) {
+    const out = document.getElementById('calcSliderOut');
+    const lbl = document.getElementById('calcSliderLbl');
+    lbl.textContent = `Quick GST Scrub: ${calcScrubPct}%`;
+    if (calcScrubPct === 0 || !isFinite(base) || base === 0) {
+      out.textContent = '';
+    } else {
+      const total = base * (1 + calcScrubPct / 100);
+      out.textContent = `→ ₹${fmtNum(total)} (tap)`;
+    }
+  }
+
+  function pressDigit(d) {
+    tick(720, 0.014, 0.025);
+    if (justEvaluated) { expr = ''; justEvaluated = false; }
+    if (expr === '0' && d === '0') return;
+    if (expr === '0' && d !== '.') expr = d;
+    else expr += d;
+    updateCalcScreen();
+  }
+
+  function pressDot() {
+    tick(760, 0.014, 0.024);
+    if (justEvaluated) { expr = '0.'; justEvaluated = false; updateCalcScreen(); return; }
+    const lastSeg = expr.split(/[+\-×÷*/()]/).pop() || '';
+    if (lastSeg.includes('.')) return;
+    expr += lastSeg === '' ? '0.' : '.';
+    updateCalcScreen();
+  }
+
+  function pressOp(op) {
+    tick(520, 0.02, 0.03);
+    if (op === '%') {
+      if (!expr) return;
+      justEvaluated = false;
+      if (!/%$/.test(expr) && /[\d)]$/.test(expr)) expr += '%';
+      updateCalcScreen();
+      return;
+    }
+    const sym = op === '×' ? '*' : (op === '÷' ? '/' : (op === '−' ? '-' : '+'));
+    if (justEvaluated) {
+      expr = String(lastResultNum);
+      justEvaluated = false;
+    }
+    if (!expr) {
+      if (sym === '-') { expr = '-'; updateCalcScreen(); }
+      return;
+    }
+    if (/[+\-*/]$/.test(expr)) expr = expr.slice(0, -1) + sym;
+    else expr += sym;
+    updateCalcScreen();
+  }
+
+  function toggleParens() {
+    tick(640, 0.016, 0.025);
+    if (justEvaluated) { expr = ''; justEvaluated = false; }
+    const opens = (expr.match(/\(/g) || []).length;
+    const closes = (expr.match(/\)/g) || []).length;
+    if (opens > closes && /[\d)%]$/.test(expr)) expr += ')';
+    else expr += '(';
+    updateCalcScreen();
+  }
+
+  function toggleSign() {
+    tick(580, 0.018, 0.025);
+    if (justEvaluated) {
+      lastResultNum = cleanFloat(-lastResultNum);
+      expr = String(lastResultNum);
+      updateCalcScreen();
+      return;
+    }
+    if (!expr) { expr = '-'; updateCalcScreen(); return; }
+    if (/^-?\d*\.?\d+$/.test(expr)) {
+      expr = expr.startsWith('-') ? expr.slice(1) : '-' + expr;
+    } else {
+      expr = '-(' + expr + ')';
+    }
+    updateCalcScreen();
+  }
+
+  function backspace() {
+    tick(440, 0.016, 0.025);
+    if (justEvaluated) { clearAll(); return; }
+    expr = expr.slice(0, -1);
+    updateCalcScreen();
+  }
+
+  function clearAll() {
+    tick(360, 0.026, 0.035);
+    expr = '';
+    justEvaluated = false;
+    lastResultNum = 0;
+    calcScrubPct = 0;
+    setCalcScrubVisual(0);
+    updateCalcScreen();
+  }
+
+  function evaluateFinal() {
+    if (!expr) return;
+    const raw = fmtExprDisplay(expr);
+    const val = evalExpression(expr);
+    if (!isFinite(val)) { toast('Cannot divide by zero'); return; }
+    tick(960, 0.032, 0.04);
+    lastResultNum = val;
+    addHistory('CALC', raw, fmtNum(val), val);
+    expr = raw;
+    justEvaluated = true;
+    updateCalcScreen();
+  }
+
+  function quickTax(pct, dir) {
+    const base = justEvaluated ? lastResultNum : (expr ? evalExpression(expr) : 0);
+    if (!base || !isFinite(base)) { toast('Pehle amount type karo'); return; }
+    tick(860, 0.024, 0.032);
+    const res = cleanFloat(base * (1 + (dir * pct) / 100));
+    const tag = dir > 0 ? `+${pct}% GST` : `−${pct}% Disc`;
+    addHistory(dir > 0 ? 'GST' : 'DISC', `${fmtNum(base)} ${tag}`, fmtNum(res), res);
+    expr = `${fmtNum(base)} ${tag}`;
+    lastResultNum = res;
+    justEvaluated = true;
+    updateCalcScreen();
+  }
+
+  function copyCurrentResult() {
+    const txt = document.getElementById('resultLine').textContent;
+    if (txt && txt !== 'Cannot ÷ 0') copyText(txt.replace(/,/g, ''));
+  }
+
+  function memOp(op) {
+    tick(660, 0.015, 0.025);
+    const cur = justEvaluated ? lastResultNum : (expr ? evalExpression(expr) : 0);
+    if (op === 'MC') { memory = 0; toast('Memory cleared'); }
+    else if (op === 'MR') {
+      if (justEvaluated) { expr = String(memory); justEvaluated = false; }
+      else expr += String(memory);
+    } else if (op === 'M+' && isFinite(cur)) { memory = cleanFloat(memory + cur); toast('Added to M'); }
+    else if (op === 'M-' && isFinite(cur)) { memory = cleanFloat(memory - cur); toast('Subtracted from M'); }
+    localStorage.setItem('pc_mem', String(memory));
+    updateCalcScreen();
+  }
+
+  function sendToDial() {
+    const base = justEvaluated ? lastResultNum : (expr ? evalExpression(expr) : dialBase);
+    if (base && isFinite(base) && base > 0) dialBase = Math.abs(cleanFloat(base));
+    setMode('dial');
+  }
+
+  (() => {
+    const del = document.getElementById('delKey');
+    let t = null;
+    del.addEventListener('pointerdown', () => { t = setTimeout(() => { clearAll(); toast('Cleared'); }, 450); });
+    del.addEventListener('pointerup', () => clearTimeout(t));
+    del.addEventListener('pointerleave', () => clearTimeout(t));
+    del.addEventListener('pointercancel', () => clearTimeout(t));
+  })();
+
+  function attachBeadSlider(trackId, fillId, knobId, onProgress) {
+    const track = document.getElementById(trackId);
+    const fill = document.getElementById(fillId);
+    const knob = document.getElementById(knobId);
+    let dragging = false;
+
+    function setVisual(p) {
+      const cl = Math.max(0, Math.min(1, p));
+      const pct = (cl * 100).toFixed(2) + '%';
+      fill.style.width = pct;
+      knob.style.left = pct;
+    }
+
+    function handleClientX(x) {
+      const r = track.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (x - r.left) / Math.max(1, r.width)));
+      setVisual(p);
+      onProgress(p);
+    }
+
+    track.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      track.setPointerCapture(e.pointerId);
+      handleClientX(e.clientX);
+    });
+    track.addEventListener('pointermove', (e) => { if (dragging) handleClientX(e.clientX); });
+    track.addEventListener('pointerup', () => { dragging = false; });
+    track.addEventListener('pointercancel', () => { dragging = false; });
+
+    return setVisual;
+  }
+
+  const setCalcScrubVisual = attachBeadSlider('calcBeadTrack', 'calcBeadFill', 'calcBeadKnob', (p) => {
+    const pct = Math.round(p * 28);
+    if (pct !== calcScrubPct) {
+      calcScrubPct = pct;
+      tick(500 + pct * 14, 0.012, 0.018);
+      const base = justEvaluated ? lastResultNum : (expr ? evalExpression(expr) : 0);
+      updateCalcScrubReadout(base);
+    }
+  });
+
+  document.getElementById('calcSliderOut').addEventListener('click', () => {
+    if (calcScrubPct <= 0) return;
+    quickTax(calcScrubPct, 1);
+    calcScrubPct = 0;
+    setCalcScrubVisual(0);
+  });
+
+  /* ===== SIGNATURE ROTARY DIAL ===== */
+  const CX = 132, CY = 140, R_OUT = 121, R_IN = 115, R_BEAD = 118;
+  const DEG_MIN = -82, DEG_MAX = 82;
+
+  function polar(cx, cy, r, deg) {
+    const rad = (deg * Math.PI) / 180;
+    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+  }
+  function arcPath(cx, cy, r, startDeg, endDeg) {
+    const [x1, y1] = polar(cx, cy, r, startDeg);
+    const [x2, y2] = polar(cx, cy, r, endDeg);
+    const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+
+  document.getElementById('arcOuter').setAttribute('d', arcPath(CX, CY, R_OUT, DEG_MIN, DEG_MAX));
+  document.getElementById('arcInner').setAttribute('d', arcPath(CX, CY, R_IN, DEG_MIN, DEG_MAX));
+
+  function dialBounds() {
+    if (dialMode === 'gstAdd' || dialMode === 'gstSub') return { min: 0, max: 28, step: 1, tag: 'GST', maxQty: 100 };
+    if (dialMode === 'disc') return { min: 0, max: 75, step: 1, tag: 'OFF', maxQty: 100 };
+    if (dialMode === 'margin') return { min: 0, max: 80, step: 1, tag: prefs.trueMargin ? 'MARGIN' : 'MARKUP', maxQty: 100 };
+    return { min: 0, max: 25, step: 1, tag: 'EXTRA', maxQty: 20 };
+  }
+
+  const setDialSliderVisual = attachBeadSlider('dialBeadTrack', 'dialBeadFill', 'dialBeadKnob', (p) => {
+    const b = dialBounds();
+    const q = Math.max(1, Math.round(1 + p * (b.maxQty - 1)));
+    if (q !== dialQty) {
+      dialQty = q;
+      tick(620, 0.012, 0.02);
+      renderDial();
+    }
+  });
+
+  function setDialMode(m) {
+    tick(740, 0.018, 0.028);
+    dialMode = m;
+    const idMap = { gstAdd: 'dmGstAdd', gstSub: 'dmGstSub', disc: 'dmDisc', margin: 'dmMargin', split: 'dmSplit' };
+    Object.keys(idMap).forEach(k => document.getElementById(idMap[k]).classList.toggle('dark', k === m));
+    if (m === 'gstAdd' || m === 'gstSub') dialVal = 18;
+    else if (m === 'disc') dialVal = 10;
+    else if (m === 'margin') dialVal = 25;
+    else if (m === 'split') { dialVal = 0; dialQty = Math.max(2, Math.min(20, dialQty)); }
+    renderDial();
+  }
+
+  function stepDial(dir) {
+    const b = dialBounds();
+    dialVal = Math.max(b.min, Math.min(b.max, dialVal + dir * b.step));
+    tick(460 + dialVal * 10, 0.018, 0.03);
+    renderDial();
+  }
+
+  function renderDial() {
+    const b = dialBounds();
+    dialVal = Math.max(b.min, Math.min(b.max, dialVal));
+    dialQty = Math.max(1, Math.min(b.maxQty, dialQty));
+
+    const t = (dialVal - b.min) / Math.max(1, b.max - b.min);
+    const deg = DEG_MAX - t * (DEG_MAX - DEG_MIN);
+    const [bx, by] = polar(CX, CY, R_BEAD, deg);
+
+    const bead = document.getElementById('rotaryBead');
+    bead.setAttribute('cx', bx.toFixed(2));
+    bead.setAttribute('cy', by.toFixed(2));
+
+    document.getElementById('arcActive').setAttribute('d', t > 0.01 ? arcPath(CX, CY, R_BEAD, deg, DEG_MAX) : '');
+    document.getElementById('discRotor').setAttribute('transform', `rotate(${((t - 0.5) * 200).toFixed(1)} ${CX} ${CY})`);
+    document.getElementById('hubMainTxt').textContent = dialVal + '%';
+    document.getElementById('hubSubTxt').textContent = b.tag;
+
+    setDialSliderVisual((dialQty - 1) / Math.max(1, b.maxQty - 1));
+
+    const sub = document.getElementById('dialSubTitle');
+    const big = document.getElementById('dialBigVal');
+    const l1 = document.getElementById('bdL1'), v1 = document.getElementById('bdV1');
+    const l2 = document.getElementById('bdL2'), v2 = document.getElementById('bdV2');
+    const l3 = document.getElementById('bdL3'), v3 = document.getElementById('bdV3');
+
+    const totalBase = dialBase * dialQty;
+    if (dialMode === 'gstAdd') {
+      const tax = totalBase * (dialVal / 100);
+      const grand = totalBase + tax;
+      sub.textContent = `₹${fmtNum(dialBase, 0)} × ${dialQty} • Add GST`;
+      big.textContent = '₹' + fmtNum(grand, 2);
+      l1.textContent = 'CGST'; v1.textContent = '₹' + fmtNum(tax / 2, 2);
+      l2.textContent = 'SGST'; v2.textContent = '₹' + fmtNum(tax / 2, 2);
+      l3.textContent = 'Tax Total'; v3.textContent = '₹' + fmtNum(tax, 2);
+      document.getElementById('dialSliderMin').textContent = `Qty: ${dialQty} pcs`;
+      document.getElementById('dialSliderMax').textContent = `${b.maxQty} pcs`;
+    } else if (dialMode === 'gstSub') {
+      const net = totalBase / (1 + dialVal / 100);
+      const tax = totalBase - net;
+      sub.textContent = `₹${fmtNum(dialBase, 0)} × ${dialQty} • Remove GST`;
+      big.textContent = '₹' + fmtNum(net, 2);
+      l1.textContent = 'CGST'; v1.textContent = '₹' + fmtNum(tax / 2, 2);
+      l2.textContent = 'SGST'; v2.textContent = '₹' + fmtNum(tax / 2, 2);
+      l3.textContent = 'Tax Inside'; v3.textContent = '₹' + fmtNum(tax, 2);
+      document.getElementById('dialSliderMin').textContent = `Qty: ${dialQty} pcs`;
+      document.getElementById('dialSliderMax').textContent = `${b.maxQty} pcs`;
+    } else if (dialMode === 'disc') {
+      const save = totalBase * (dialVal / 100);
+      const net = totalBase - save;
+      sub.textContent = `₹${fmtNum(dialBase, 0)} × ${dialQty} • Discount`;
+      big.textContent = '₹' + fmtNum(net, 2);
+      l1.textContent = 'Savings'; v1.textContent = '₹' + fmtNum(save, 2);
+      l2.textContent = 'Per Pc'; v2.textContent = '₹' + fmtNum(net / dialQty, 2);
+      l3.textContent = 'MRP Total'; v3.textContent = '₹' + fmtNum(totalBase, 0);
+      document.getElementById('dialSliderMin').textContent = `Qty: ${dialQty} pcs`;
+      document.getElementById('dialSliderMax').textContent = `${b.maxQty} pcs`;
+    } else if (dialMode === 'margin') {
+      const sellPc = prefs.trueMargin
+        ? dialBase / Math.max(0.01, 1 - dialVal / 100)
+        : dialBase * (1 + dialVal / 100);
+      const profPc = sellPc - dialBase;
+      const totSell = sellPc * dialQty;
+      sub.textContent = `Cost ₹${fmtNum(dialBase, 0)} × ${dialQty} • ${prefs.trueMargin ? 'Sale Margin' : 'Markup'}`;
+      big.textContent = '₹' + fmtNum(sellPc, 2);
+      l1.textContent = 'Profit/Pc'; v1.textContent = '₹' + fmtNum(profPc, 2);
+      l2.textContent = 'Lot Profit'; v2.textContent = '₹' + fmtNum(profPc * dialQty, 2);
+      l3.textContent = 'Lot Total'; v3.textContent = '₹' + fmtNum(totSell, 0);
+      document.getElementById('dialSliderMin').textContent = `Lot Qty: ${dialQty}`;
+      document.getElementById('dialSliderMax').textContent = `${b.maxQty} pcs`;
+    } else {
+      const tot = dialBase * (1 + dialVal / 100);
+      const each = tot / dialQty;
+      sub.textContent = `Bill ₹${fmtNum(dialBase, 0)} • Split ÷ ${dialQty}`;
+      big.textContent = '₹' + fmtNum(each, 2);
+      l1.textContent = 'Extra'; v1.textContent = '₹' + fmtNum(tot - dialBase, 2);
+      l2.textContent = 'Total Bill'; v2.textContent = '₹' + fmtNum(tot, 2);
+      l3.textContent = 'People'; v3.textContent = String(dialQty);
+      document.getElementById('dialSliderMin').textContent = `Split: ${dialQty}`;
+      document.getElementById('dialSliderMax').textContent = `${b.maxQty} people`;
+    }
+  }
+
+  (() => {
+    const svg = document.getElementById('rotarySvg');
+    let active = false;
+    function updateFromPointer(e) {
+      const r = svg.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 280;
+      const y = ((e.clientY - r.top) / r.height) * 280;
+      const degRaw = (Math.atan2(y - CY, x - CX) * 180) / Math.PI;
+      const degClamped = Math.max(DEG_MIN, Math.min(DEG_MAX, degRaw));
+      const t = (DEG_MAX - degClamped) / (DEG_MAX - DEG_MIN);
+      const b = dialBounds();
+      const val = Math.round((b.min + t * (b.max - b.min)) / b.step) * b.step;
+      if (val !== lastTickVal) {
+        lastTickVal = val;
+        dialVal = val;
+        tick(430 + t * 440, 0.011, 0.017);
+        renderDial();
+      }
+    }
+    svg.addEventListener('pointerdown', (e) => {
+      active = true;
+      svg.setPointerCapture(e.pointerId);
+      updateFromPointer(e);
+    });
+    svg.addEventListener('pointermove', (e) => { if (active) updateFromPointer(e); });
+    svg.addEventListener('pointerup', () => { active = false; lastTickVal = null; });
+    svg.addEventListener('pointercancel', () => { active = false; lastTickVal = null; });
+  })();
+
+  function copyDialResult() {
+    copyText(document.getElementById('dialBigVal').textContent.replace(/[₹,]/g, ''));
+  }
+
+  function applyDialToCalc() {
+    const rawNum = parseFloat(document.getElementById('dialBigVal').textContent.replace(/[₹,]/g, '')) || 0;
+    addHistory(dialMode.toUpperCase(), `${document.getElementById('dialSubTitle').textContent} (${dialVal}%)`, document.getElementById('dialBigVal').textContent, rawNum);
+    lastResultNum = cleanFloat(rawNum);
+    expr = String(lastResultNum);
+    justEvaluated = true;
+    tick(960, 0.03, 0.04);
+    toast('Saved to Tape & Calc');
+    setMode('calc');
+    updateCalcScreen();
+  }
+
+  function openBaseModal() {
+    document.getElementById('baseInputField').value = String(dialBase);
+    document.getElementById('baseModal').classList.add('open');
+    setTimeout(() => document.getElementById('baseInputField').focus(), 80);
+  }
+  function closeBaseModal() { document.getElementById('baseModal').classList.remove('open'); }
+  function saveBaseModal() {
+    const v = parseFloat(document.getElementById('baseInputField').value);
+    if (isFinite(v) && v >= 0) {
+      dialBase = cleanFloat(v);
+      closeBaseModal();
+      renderDial();
+    } else toast('Enter valid amount');
+  }
+
+  /* ===== UNIT & FABRIC CONVERTER ===== */
+  const UNITS = {
+    length: { cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144 },
+    weight: { g: 0.001, kg: 1, lb: 0.45359237, oz: 0.0283495, ton: 1000 },
+    area: { sqft: 0.092903, sqm: 1, sqyd: 0.836127, acre: 4046.86 },
+    temp: { C: 1, F: 2, K: 3 },
+    data: { KB: 1, MB: 1024, GB: 1024 * 1024, TB: 1024 * 1024 * 1024 }
+  };
+  let convCat = 'length';
+
+  function setConvCat(cat) {
+    tick(720, 0.015, 0.025);
+    convCat = cat;
+    const map = { length: 'ccLen', weight: 'ccWt', area: 'ccArea', temp: 'ccTemp', data: 'ccData' };
+    Object.keys(map).forEach(k => document.getElementById(map[k]).classList.toggle('dark', k === cat));
+    const keys = Object.keys(UNITS[cat]);
+    const fSel = document.getElementById('convFromUnit');
+    const tSel = document.getElementById('convToUnit');
+    fSel.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+    tSel.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+    fSel.value = keys[1] || keys[0];
+    tSel.value = keys[0];
+    runConvert();
+  }
+
+  function swapConvUnits() {
+    tick(660, 0.018, 0.028);
+    const f = document.getElementById('convFromUnit');
+    const t = document.getElementById('convToUnit');
+    const tmp = f.value; f.value = t.value; t.value = tmp;
+    runConvert();
+  }
+
+  function runConvert() {
+    const val = parseFloat(document.getElementById('convFromVal').value);
+    const from = document.getElementById('convFromUnit').value;
+    const to = document.getElementById('convToUnit').value;
+    const outEl = document.getElementById('convToVal');
+    if (!isFinite(val)) { outEl.textContent = '0'; return; }
+    let res = val;
+    if (convCat === 'temp') {
+      let c = from === 'C' ? val : (from === 'F' ? (val - 32) * (5 / 9) : val - 273.15);
+      res = to === 'C' ? c : (to === 'F' ? c * (9 / 5) + 32 : c + 273.15);
+    } else {
+      res = (val * UNITS[convCat][from]) / UNITS[convCat][to];
+    }
+    outEl.textContent = fmtNum(res, 'auto');
+  }
+
+  /* ===== NAVIGATION, DRAWER & HISTORY ===== */
+  function setMode(m) {
+    tick(640, 0.016, 0.024);
+    curMode = m;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view' + m[0].toUpperCase() + m.slice(1)).classList.add('active');
+    ['Calc', 'Dial', 'Conv'].forEach(k => document.getElementById('tab' + k).classList.toggle('active', k.toLowerCase() === m));
+
+    const leftLbl = document.getElementById('topLeftLbl');
+    const leftIco = document.getElementById('topLeftIcon');
+    if (m === 'calc') {
+      leftLbl.textContent = 'Tape';
+      leftIco.innerHTML = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+    } else {
+      leftLbl.textContent = 'Back';
+      leftIco.innerHTML = '<path d="M15 18l-6-6 6-6"/>';
+    }
+    if (m === 'dial') renderDial();
+    if (m === 'conv') runConvert();
+  }
+
+  function onTopLeft() {
+    if (curMode === 'calc') openDrawer('history');
+    else setMode('calc');
+  }
+
+  function openDrawer(pane) {
+    tick(600, 0.016, 0.024);
+    document.getElementById('drawerMenuPane').style.display = pane === 'menu' ? 'block' : 'none';
+    document.getElementById('drawerHistPane').style.display = pane === 'history' ? 'flex' : 'none';
+    document.getElementById('drawerTitle').textContent = pane === 'menu' ? 'Settings' : 'Tape';
+    if (pane === 'history') renderHistory();
+    document.getElementById('drawerBg').classList.add('open');
+  }
+  function closeDrawer() { document.getElementById('drawerBg').classList.remove('open'); }
+
+  function addHistory(tag, expStr, resStr, numVal) {
+    history.unshift({
+      tag, expr: expStr, res: resStr, val: numVal,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    saveHistory();
+  }
+
+  function renderHistory() {
+    document.getElementById('histCount').textContent = `${history.length} saved`;
+    const list = document.getElementById('histList');
+    if (!history.length) {
+      list.innerHTML = '<div style="padding:36px 8px;text-align:center;color:var(--muted);font-size:13px;">No calculations yet</div>';
+      return;
+    }
+    list.innerHTML = history.map((h, i) => `
+      <div class="hist-item" onclick="loadHistory(${i})">
+        <div class="h-top"><span>${escHtml(h.tag)}</span><span>${escHtml(h.time)}</span></div>
+        <div class="h-expr">${escHtml(h.expr)}</div>
+        <div class="h-res">${escHtml(h.res)}</div>
+      </div>`).join('');
+  }
+
+  function loadHistory(idx) {
+    const h = history[idx];
+    if (!h) return;
+    lastResultNum = cleanFloat(h.val);
+    expr = String(lastResultNum);
+    justEvaluated = true;
+    closeDrawer();
+    setMode('calc');
+    updateCalcScreen();
+    toast('Loaded');
+  }
+
+  function clearHistory() {
+    history = [];
+    saveHistory();
+    renderHistory();
+    toast('Tape cleared');
+  }
+
+  function applyPrefs() {
+    document.documentElement.setAttribute('data-theme', prefs.dark ? 'dark' : 'light');
+    document.getElementById('tglDark').classList.toggle('on', !!prefs.dark);
+    document.getElementById('tglInFmt').classList.toggle('on', !!prefs.inFormat);
+    document.getElementById('tglSound').classList.toggle('on', !!prefs.sound);
+    document.getElementById('tglHaptic').classList.toggle('on', !!prefs.haptic);
+    document.getElementById('tglTrueMargin').classList.toggle('on', !!prefs.trueMargin);
+    [['auto','prAuto'],[0,'pr0'],[2,'pr2'],[4,'pr4']].forEach(([v, id]) => {
+      document.getElementById(id).classList.toggle('dark', prefs.precision === v);
+    });
+    updateCalcScreen();
+    renderDial();
+    runConvert();
+  }
+
+  function togglePref(k) {
+    prefs[k] = !prefs[k];
+    savePrefs();
+    tick(740, 0.016, 0.025);
+    applyPrefs();
+  }
+
+  function setPrecision(p) {
+    prefs.precision = p;
+    savePrefs();
+    tick(700, 0.016, 0.025);
+    applyPrefs();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (curMode !== 'calc') return;
+    if (document.getElementById('baseModal').classList.contains('open')) return;
+    if (/^\d$/.test(e.key)) pressDigit(e.key);
+    else if (e.key === '.') pressDot();
+    else if (e.key === '+') pressOp('+');
+    else if (e.key === '-') pressOp('−');
+    else if (e.key === '*') pressOp('×');
+    else if (e.key === '/') { e.preventDefault(); pressOp('÷'); }
+    else if (e.key === '%') pressOp('%');
+    else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); evaluateFinal(); }
+    else if (e.key === 'Backspace') backspace();
+    else if (e.key === 'Escape') clearAll();
+  });
+
+  setConvCat('length');
+  applyPrefs();
+  setDialMode('gstAdd');
+</script>
+</body>
+</html>

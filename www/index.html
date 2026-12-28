@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -7,84 +7,30 @@
 <style>
   :root {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --spring: cubic-bezier(0.32, 1.35, 0.62, 1);
+    --spring: cubic-bezier(0.34, 1.32, 0.64, 1);
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
-  }
 
-  /* ===== INDUSTRIAL MONOCHROME CERAMIC (LIGHT) ===== */
-  [data-theme="light"] {
-    --bg: #ECECE7;
-    --bg-glow-tl: #F8F8F4;
-    --bg-glow-br: #DDDDD6;
-    --ink: #0F1012;
-    --ink-expr: #5B5F66;
-    --ink-muted: #848890;
-    --hair: rgba(15, 16, 18, 0.22);
-    --hair-ring: rgba(15, 16, 18, 0.42);
-    --hair-soft: rgba(15, 16, 18, 0.10);
-
-    --key-bg-a: #F4F4F0;
-    --key-bg-b: #EAEAE4;
-    --key-sh: 6px 9px 18px rgba(0, 0, 0, 0.14), 2px 3px 6px rgba(0, 0, 0, 0.07), -4px -4px 12px rgba(255, 255, 255, 0.92), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.88);
-    --key-in: inset 4px 5px 10px rgba(0, 0, 0, 0.15), inset -3px -3px 8px rgba(255, 255, 255, 0.85);
-
-    --op-bg-a: #CACDCD;
-    --op-bg-b: #B7BABA;
-    --op-sh: 6px 9px 18px rgba(0, 0, 0, 0.18), 2px 3px 6px rgba(0, 0, 0, 0.09), -4px -4px 10px rgba(255, 255, 255, 0.72), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.48);
-    --op-in: inset 4px 5px 10px rgba(0, 0, 0, 0.22), inset -2px -2px 6px rgba(255, 255, 255, 0.42);
-
-    --fn-bg-a: #EFEFEB;
-    --fn-bg-b: #E6E6E0;
-
-    --eq-bg-a: #24262A;
-    --eq-bg-b: #0B0C0E;
-    --eq-fg: #F7F7F4;
-    --eq-sh: 7px 11px 22px rgba(0, 0, 0, 0.34), 2px 4px 8px rgba(0, 0, 0, 0.20), -3px -3px 10px rgba(255, 255, 255, 0.55), inset 1px 1.5px 2px rgba(255, 255, 255, 0.22);
-    --eq-in: inset 4px 5px 12px rgba(0, 0, 0, 0.65);
-
+    /* Live 120fps Day -> Shaam -> Night variables (defaults = exact Ceramic Light) */
+    --bg: #F1F1ED;
+    --bg-light: rgba(255, 255, 255, 0.72);
+    --bg-tint: rgba(212, 212, 204, 0.36);
+    --surface: #F3F3EF;
+    --surface-press: #E7E7E2;
+    --op-bg: #C4C6C6;
+    --op-press: #B5B8B8;
+    --eq-bg: #0D0E10;
+    --eq-fg: #F5F5F2;
+    --ink: #111214;
+    --ink-expr: #5F6268;
+    --ink-muted: #8A8E94;
+    --hair: rgba(17, 18, 20, 0.42);
+    --hair-soft: rgba(17, 18, 20, 0.16);
+    --sh-cast: rgba(0, 0, 0, 0.14);
+    --sh-eq: rgba(0, 0, 0, 0.25);
     --bead-a: #4A4D52;
     --bead-b: #121316;
-    --drawer-bg: #EFEFEB;
+    --drawer-bg: #F2F2EE;
     --scrim: rgba(15, 16, 18, 0.28);
-    --clear-ink: #111214;
-  }
-
-  /* ===== OBSIDIAN MATTE (DARK) ===== */
-  [data-theme="dark"] {
-    --bg: #131416;
-    --bg-glow-tl: #1D1F23;
-    --bg-glow-br: #0B0C0E;
-    --ink: #F2F2EE;
-    --ink-expr: #9A9EA6;
-    --ink-muted: #666A72;
-    --hair: rgba(255, 255, 255, 0.18);
-    --hair-ring: rgba(255, 255, 255, 0.24);
-    --hair-soft: rgba(255, 255, 255, 0.08);
-
-    --key-bg-a: #1E2024;
-    --key-bg-b: #16171A;
-    --key-sh: 7px 10px 20px rgba(0, 0, 0, 0.66), -3px -3px 10px rgba(255, 255, 255, 0.04), inset 1px 1px 1.5px rgba(255, 255, 255, 0.07);
-    --key-in: inset 4px 5px 12px rgba(0, 0, 0, 0.72), inset -2px -2px 6px rgba(255, 255, 255, 0.04);
-
-    --op-bg-a: #2E3137;
-    --op-bg-b: #24272C;
-    --op-sh: 7px 10px 20px rgba(0, 0, 0, 0.70), -3px -3px 9px rgba(255, 255, 255, 0.045), inset 1px 1px 1.5px rgba(255, 255, 255, 0.09);
-    --op-in: inset 4px 5px 12px rgba(0, 0, 0, 0.78), inset -2px -2px 6px rgba(255, 255, 255, 0.04);
-
-    --fn-bg-a: #1A1C20;
-    --fn-bg-b: #141518;
-
-    --eq-bg-a: #F6F6F2;
-    --eq-bg-b: #DFDFD8;
-    --eq-fg: #101113;
-    --eq-sh: 7px 11px 22px rgba(0, 0, 0, 0.75), -2px -2px 8px rgba(255, 255, 255, 0.08), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.9);
-    --eq-in: inset 4px 5px 10px rgba(0, 0, 0, 0.25);
-
-    --bead-a: #FFFFFF;
-    --bead-b: #A4A8AE;
-    --drawer-bg: #17181B;
-    --scrim: rgba(0, 0, 0, 0.62);
-    --clear-ink: #F2F2EE;
   }
 
   * {
@@ -102,7 +48,6 @@
     color: var(--ink);
     font-family: var(--font);
     overflow: hidden;
-    transition: background 0.36s var(--ease), color 0.36s var(--ease);
   }
 
   .bg-field {
@@ -111,10 +56,9 @@
     z-index: 0;
     pointer-events: none;
     background:
-      radial-gradient(90% 60% at 8% 4%, var(--bg-glow-tl) 0%, transparent 62%),
-      radial-gradient(85% 60% at 96% 96%, var(--bg-glow-br) 0%, transparent 66%),
+      radial-gradient(80% 55% at 10% 4%, var(--bg-light) 0%, transparent 62%),
+      radial-gradient(75% 55% at 94% 96%, var(--bg-tint) 0%, transparent 65%),
       var(--bg);
-    transition: background 0.36s var(--ease);
   }
 
   .app {
@@ -130,14 +74,18 @@
     padding-bottom: max(18px, env(safe-area-inset-bottom));
   }
 
+  /* ===== MINIMAL TOP BAR + LIQUID DROPLET SKY METER ===== */
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 6px 22px;
-    height: 46px;
+    height: 48px;
     flex-shrink: 0;
+    position: relative;
+    z-index: 30;
   }
+
   .icon-btn {
     border: none;
     background: transparent;
@@ -150,24 +98,110 @@
     justify-content: center;
     padding: 0;
     cursor: pointer;
-    opacity: 0.86;
-    transition: opacity 0.15s ease, transform 0.14s var(--spring);
+    touch-action: none;
+    transition: opacity 0.14s ease, transform 0.16s var(--spring);
   }
-  .icon-btn:active { opacity: 0.45; transform: scale(0.9); }
+  .icon-btn:active, .icon-btn.holding { opacity: 0.5; transform: scale(0.9); }
   .icon-btn svg {
-    width: 21px;
-    height: 21px;
+    width: 22px;
+    height: 22px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 2.1;
+    stroke-width: 2.15;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
+  /* Liquid Droplet Day -> Shaam -> Night pill emerging from top-right menu */
+  .goo-anchor {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 40px;
+  }
+  .sky-drop-pill {
+    position: absolute;
+    right: 46px;
+    top: 1px;
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: var(--surface);
+    box-shadow: 5px 7px 16px var(--sh-cast);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform-origin: right center;
+    transform: translate3d(38px, 0, 0) scale(0.28, 0.55);
+    opacity: 0;
+    filter: blur(7px);
+    pointer-events: none;
+    transition:
+      transform 0.50s cubic-bezier(0.22, 1.24, 0.36, 1),
+      opacity 0.30s ease,
+      filter 0.38s ease;
+    will-change: transform, opacity, filter;
+  }
+  .sky-drop-pill.open {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    opacity: 1;
+    filter: blur(0px);
+    pointer-events: auto;
+  }
+  .goo-bridge {
+    position: absolute;
+    right: 32px;
+    top: 11px;
+    width: 22px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    opacity: 0;
+    transform: scaleX(0.2);
+    filter: blur(4px);
+    pointer-events: none;
+    transition: transform 0.26s var(--ease), opacity 0.22s ease;
+  }
+  .goo-bridge.pulse { opacity: 0.9; transform: scaleX(1.3); }
+
+  .sky-ico {
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  /* Signature Hairline Bead Range Slider (matches 544167_2.jpg exactly!) */
+  .hair-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 96px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--hair);
+    outline: none;
+    cursor: pointer;
+  }
+  .hair-range.full { width: 100%; }
+  .hair-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, var(--bead-a), var(--bead-b));
+    box-shadow: 4px 6px 10px var(--sh-eq);
+    cursor: pointer;
+  }
+
+  /* ===== ULTRA-CLEAN UPPER DISPLAY ===== */
   .display {
     flex: 1;
     min-height: 150px;
-    padding: 12px 26px 20px;
+    padding: 14px 26px 22px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -199,7 +233,6 @@
     min-height: 28px;
     line-height: 28px;
     padding-left: 16px;
-    transition: opacity 0.2s ease, transform 0.22s var(--ease);
   }
 
   .main-scroll {
@@ -217,56 +250,55 @@
     font-size: 64px;
     font-weight: 700;
     letter-spacing: -0.035em;
-    line-height: 1.06;
+    line-height: 1.05;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     transition: font-size 0.14s var(--ease);
     will-change: transform;
   }
-  .main-line.pop {
-    animation: resultPop 0.24s var(--spring);
-  }
+  .main-line.pop { animation: resultPop 0.22s var(--spring); }
   @keyframes resultPop {
-    0% { transform: translate3d(0, 6px, 0) scale(0.96); opacity: 0.72; }
+    0% { transform: translate3d(0, 5px, 0) scale(0.97); opacity: 0.78; }
     100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
   }
 
   .preview-line {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 500;
     color: var(--ink-muted);
     font-variant-numeric: tabular-nums;
-    min-height: 30px;
-    line-height: 30px;
+    min-height: 28px;
+    line-height: 28px;
     margin-top: 8px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
-    transition: opacity 0.18s ease;
   }
 
+  /* ===== EXACT 544167_2.jpg HAIRLINE TRACK + SPHERE BEAD ===== */
   .divider-rail {
     position: relative;
-    margin: 0 26px 22px;
-    height: 1.2px;
+    margin: 0 26px 24px;
+    height: 1.5px;
     background: var(--hair);
     flex-shrink: 0;
   }
   .divider-bead {
     position: absolute;
     top: 50%;
-    left: 18%;
-    width: 9px;
-    height: 9px;
+    left: 16%;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     transform: translate(-50%, -50%);
     background: radial-gradient(circle at 32% 30%, var(--bead-a), var(--bead-b));
-    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.26);
-    transition: left 0.42s var(--spring);
+    box-shadow: 4px 6px 10px var(--sh-eq);
+    transition: left 0.4s var(--spring);
   }
 
+  /* ===== RAZOR-CLEAN FLAT MATTE CIRCULAR KEYPAD (Exact 544167_2.jpg feel — ZERO puffiness!) ===== */
   .keypad {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -278,13 +310,13 @@
   }
 
   .k {
-    width: min(74px, 19.2vw);
-    height: min(74px, 19.2vw);
+    width: min(72px, 18.8vw);
+    height: min(72px, 18.8vw);
     border-radius: 50%;
     border: 1px solid var(--hair-soft);
-    background: linear-gradient(145deg, var(--key-bg-a), var(--key-bg-b));
+    background: var(--surface);
     color: var(--ink);
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     display: flex;
@@ -292,62 +324,66 @@
     justify-content: center;
     padding: 0;
     cursor: pointer;
-    box-shadow: var(--key-sh);
-    transition: transform 0.09s var(--spring), box-shadow 0.09s ease, background 0.15s ease;
+    /* Single crisp directional cast shadow like the photo — NOT puffy! */
+    box-shadow: 5px 7px 14px var(--sh-cast);
+    transition: transform 0.09s var(--spring), box-shadow 0.09s ease, background 0.12s ease;
     will-change: transform;
   }
-  .k:active, .k.pressed {
-    transform: scale(0.92);
-    box-shadow: var(--key-in);
+  .k:active {
+    transform: scale(0.93);
+    background: var(--surface-press);
+    box-shadow: 2px 3px 6px var(--sh-cast);
   }
 
+  /* Thin crisp hairline ring like |< and >| in 544167_2.jpg */
   .k.fn {
-    border: 1.15px solid var(--hair-ring);
-    background: linear-gradient(145deg, var(--fn-bg-a), var(--fn-bg-b));
-    font-size: 20px;
+    border: 1.15px solid var(--hair);
+    background: var(--surface);
+    font-size: 19px;
     font-weight: 600;
-    color: var(--ink);
+    box-shadow: 5px 7px 14px var(--sh-cast);
   }
-  .k.fn.clear {
-    color: var(--clear-ink);
-    font-weight: 700;
-  }
+  .k.fn.clear { font-weight: 700; }
 
+  /* Matte cool grey disc like the center vinyl disc in 544167_2.jpg */
   .k.op {
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: linear-gradient(145deg, var(--op-bg-a), var(--op-bg-b));
-    box-shadow: var(--op-sh);
-    font-size: 29px;
-    font-weight: 500;
+    border: 1px solid var(--hair-soft);
+    background: var(--op-bg);
     color: var(--ink);
+    font-size: 28px;
+    font-weight: 500;
+    box-shadow: 6px 8px 16px var(--sh-cast);
   }
-  .k.op:active, .k.op.pressed {
-    box-shadow: var(--op-in);
+  .k.op:active {
+    background: var(--op-press);
+    box-shadow: 2px 3px 6px var(--sh-cast);
   }
 
+  /* Solid jet-black circle like the center Pause button in 544167_2.jpg */
   .k.eq {
     border: none;
-    background: linear-gradient(145deg, var(--eq-bg-a), var(--eq-bg-b));
+    background: var(--eq-bg);
     color: var(--eq-fg);
-    font-size: 31px;
+    font-size: 30px;
     font-weight: 500;
-    box-shadow: var(--eq-sh);
+    box-shadow: 6px 9px 18px var(--sh-eq);
   }
-  .k.eq:active, .k.eq.pressed {
-    transform: scale(0.91);
-    box-shadow: var(--eq-in);
+  .k.eq:active {
+    transform: scale(0.92);
+    box-shadow: 2px 4px 8px var(--sh-eq);
   }
 
   .k svg {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 2.1;
+    stroke-width: 2.05;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
+  /* ===== SLIDE DRAWER (HISTORY & SETTINGS WITH DAY -> SHAAM -> NIGHT SLIDER) ===== */
   .drawer-bg {
     position: fixed;
     inset: 0;
@@ -363,11 +399,11 @@
   .drawer-bg.open { opacity: 1; pointer-events: auto; }
 
   .drawer {
-    width: min(310px, 84vw);
+    width: min(312px, 84vw);
     height: 100%;
     background: var(--drawer-bg);
     padding: max(22px, env(safe-area-inset-top)) 22px max(24px, env(safe-area-inset-bottom));
-    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.22);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.22);
     transform: translate3d(100%, 0, 0);
     transition: transform 0.28s var(--ease);
     display: flex;
@@ -375,7 +411,7 @@
   }
   .drawer-bg.left .drawer {
     transform: translate3d(-100%, 0, 0);
-    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.22);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.22);
   }
   .drawer-bg.open .drawer { transform: translate3d(0, 0, 0); }
 
@@ -385,26 +421,45 @@
     justify-content: space-between;
     margin-bottom: 18px;
   }
-  .d-title {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
+  .d-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
   .close-ring {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1.1px solid var(--hair-ring);
-    background: linear-gradient(145deg, var(--key-bg-a), var(--key-bg-b));
+    border: 1.1px solid var(--hair);
+    background: var(--surface);
     color: var(--ink);
     font-size: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.14);
+    box-shadow: 4px 5px 10px var(--sh-cast);
   }
   .close-ring:active { transform: scale(0.9); }
+
+  .sky-set-block {
+    padding: 12px 0 18px;
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  .sky-set-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .sky-phase {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-expr);
+  }
+  .sky-hint {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
 
   .set-row {
     display: flex;
@@ -422,8 +477,8 @@
     width: 48px;
     height: 24px;
     border-radius: 999px;
-    border: 1.2px solid var(--hair-ring);
-    background: var(--bg);
+    border: 1.15px solid var(--hair);
+    background: var(--surface);
     cursor: pointer;
     flex-shrink: 0;
     transition: background 0.24s ease, border-color 0.24s ease;
@@ -437,53 +492,35 @@
     height: 16px;
     border-radius: 50%;
     background: radial-gradient(circle at 32% 30%, var(--bead-a), var(--bead-b));
-    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.26);
+    box-shadow: 2px 3px 6px var(--sh-cast);
     transition: transform 0.28s var(--spring);
   }
   .mono-tgl.on {
-    background: var(--ink);
-    border-color: var(--ink);
+    background: var(--eq-bg);
+    border-color: var(--eq-bg);
   }
   .mono-tgl.on::after {
     transform: translate3d(24px, 0, 0);
-    background: var(--bg);
+    background: var(--eq-fg);
   }
 
-  .hist-scroll {
-    flex: 1;
-    overflow-y: auto;
-    padding-right: 2px;
-  }
+  .hist-scroll { flex: 1; overflow-y: auto; padding-right: 2px; }
   .hist-scroll::-webkit-scrollbar { display: none; }
   .hist-item {
     padding: 12px 14px;
-    border-radius: 16px;
+    border-radius: 14px;
     border: 1px solid var(--hair-soft);
-    background: linear-gradient(145deg, var(--key-bg-a), var(--key-bg-b));
+    background: var(--surface);
     margin-bottom: 10px;
     text-align: right;
     cursor: pointer;
-    box-shadow: 4px 5px 12px rgba(0, 0, 0, 0.10), -2px -2px 6px rgba(255, 255, 255, 0.55);
-  }
-  [data-theme="dark"] .hist-item {
-    box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.52);
+    box-shadow: 4px 5px 12px var(--sh-cast);
   }
   .hist-item:active { transform: scale(0.98); }
-  .h-expr {
-    font-size: 13px;
-    color: var(--ink-expr);
-    word-break: break-all;
-    font-variant-numeric: tabular-nums;
-  }
-  .h-res {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    margin-top: 2px;
-  }
+  .h-expr { font-size: 13px; color: var(--ink-expr); word-break: break-all; font-variant-numeric: tabular-nums; }
+  .h-res { font-size: 22px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 2px; }
   .clear-hist-btn {
-    border: 1px solid var(--hair-ring);
+    border: 1px solid var(--hair);
     background: transparent;
     color: var(--ink);
     border-radius: 999px;
@@ -499,15 +536,15 @@
     top: max(18px, env(safe-area-inset-top));
     left: 50%;
     transform: translate3d(-50%, -22px, 0);
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--eq-bg);
+    color: var(--eq-fg);
     padding: 8px 16px;
     border-radius: 999px;
     font-size: 12.5px;
     font-weight: 600;
     opacity: 0;
     pointer-events: none;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    box-shadow: 4px 6px 16px var(--sh-eq);
     transition: opacity 0.18s ease, transform 0.24s var(--ease);
     z-index: 200;
   }
@@ -520,15 +557,26 @@
 <div class="toast" id="toast"></div>
 
 <div class="app">
+  <!-- Minimal Top Bar with Calling-App Style Liquid Droplet Sky Slider -->
   <div class="top-bar">
     <button class="icon-btn" onclick="openDrawer('history')" aria-label="History">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
     </button>
-    <button class="icon-btn" onclick="openDrawer('settings')" aria-label="Settings">
-      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+
+    <div class="goo-anchor">
+      <div class="goo-bridge" id="gooBridge"></div>
+      <div class="sky-drop-pill" id="skyDropPill">
+        <span class="sky-ico">☀</span>
+        <input type="range" class="hair-range" id="topSkySlider" min="0" max="100" value="0" oninput="onSkySlide(this.value)">
+        <span class="sky-ico">☾</span>
+      </div>
+      <button class="icon-btn" id="menuOrbBtn" aria-label="Settings (Hold or swipe left for Day-Shaam-Night)">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 
+  <!-- Clean Upper Calculation Screen -->
   <div class="display" id="displayArea" onclick="copyMainResult()">
     <div class="expr-scroll" id="exprScroll">
       <div class="expr-line" id="exprLine"></div>
@@ -539,10 +587,12 @@
     <div class="preview-line" id="previewLine"></div>
   </div>
 
+  <!-- Exact 544167_2.jpg Hairline Rail + Matte Bead -->
   <div class="divider-rail">
     <div class="divider-bead" id="dividerBead"></div>
   </div>
 
+  <!-- Clean 5x4 Circular Keypad -->
   <div class="keypad">
     <button class="k fn clear" onclick="clearAll()">C</button>
     <button class="k fn" id="delKey" onclick="backspace()" aria-label="Backspace">
@@ -573,6 +623,7 @@
   </div>
 </div>
 
+<!-- Minimal Slide Drawer (History or Settings) -->
 <div class="drawer-bg" id="drawerBg" onclick="if(event.target===this) closeDrawer()">
   <div class="drawer">
     <div class="d-head">
@@ -589,10 +640,19 @@
     </div>
 
     <div id="paneSettings" style="display:none;">
-      <div class="set-row">
-        <span>Dark Mode</span>
-        <div class="mono-tgl" id="tglDark" onclick="togglePref('dark')"></div>
+      <div class="sky-set-block">
+        <div class="sky-set-head">
+          <span>Day → Shaam → Night</span>
+          <span class="sky-phase" id="skyPhaseLbl">Day</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="sky-ico">☀</span>
+          <input type="range" class="hair-range full" id="setSkySlider" min="0" max="100" value="0" oninput="onSkySlide(this.value)">
+          <span class="sky-ico">☾</span>
+        </div>
+        <div class="sky-hint">Tip: Top-right ≡ par hold ya left swipe karke bhi live slide kar sakte ho</div>
       </div>
+
       <div class="set-row">
         <span>Indian Format (1,25,000)</span>
         <div class="mono-tgl" id="tglInFmt" onclick="togglePref('inFormat')"></div>
@@ -610,8 +670,8 @@
 </div>
 
 <script>
-  const prefs = JSON.parse(localStorage.getItem('sc_prefs') || 'null') || {
-    dark: false, inFormat: true, sound: true, haptic: true
+  const prefs = JSON.parse(localStorage.getItem('sc_prefs_v3') || 'null') || {
+    sky: 0, inFormat: true, sound: true, haptic: true
   };
   let history = JSON.parse(localStorage.getItem('sc_history') || '[]');
 
@@ -621,13 +681,182 @@
   let justEvaluated = false;
   let audioCtx = null;
 
-  function savePrefs() { localStorage.setItem('sc_prefs', JSON.stringify(prefs)); }
+  function savePrefs() { localStorage.setItem('sc_prefs_v3', JSON.stringify(prefs)); }
   function saveHistory() { localStorage.setItem('sc_history', JSON.stringify(history.slice(0, 80))); }
 
   function escHtml(s) {
     return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
+  /* ===== 120FPS SMOOTH rAF DAY -> SHAAM -> NIGHT INTERPOLATION (Like Phone App!) ===== */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lerpRgb(a, b, t) {
+    return `rgb(${Math.round(lerp(a[0],b[0],t))}, ${Math.round(lerp(a[1],b[1],t))}, ${Math.round(lerp(a[2],b[2],t))})`;
+  }
+  function lerpRgba(a, b, t) {
+    return `rgba(${Math.round(lerp(a[0],b[0],t))}, ${Math.round(lerp(a[1],b[1],t))}, ${Math.round(lerp(a[2],b[2],t))}, ${(lerp(a[3],b[3],t)).toFixed(3)})`;
+  }
+
+  // 3 Keyframes: Day (Exact 544167_2.jpg Ceramic) -> Shaam (Warm Dusk) -> Night (Obsidian Matte)
+  const SKY = {
+    day: {
+      bg:[241,241,237], bgL:[255,255,255,0.72], bgT:[212,212,204,0.36],
+      surf:[243,243,239], surfP:[231,231,226],
+      op:[196,198,198], opP:[181,184,184],
+      eqBg:[13,14,16], eqFg:[245,245,242],
+      ink:[17,18,20], expr:[95,98,104], mut:[138,142,148],
+      hair:[17,18,20,0.42], hairS:[17,18,20,0.16],
+      shC:[0,0,0,0.14], shE:[0,0,0,0.25],
+      bA:[74,77,82], bB:[18,19,22],
+      drw:[242,242,238], scm:[15,16,18,0.28]
+    },
+    shaam: {
+      bg:[238,221,208], bgL:[255,232,206,0.68], bgT:[184,136,120,0.28],
+      surf:[243,228,217], surfP:[228,209,195],
+      op:[213,190,174], opP:[198,173,156],
+      eqBg:[42,25,20], eqFg:[250,240,232],
+      ink:[38,24,20], expr:[122,88,75], mut:[154,120,106],
+      hair:[52,30,22,0.36], hairS:[52,30,22,0.16],
+      shC:[108,60,40,0.18], shE:[86,44,28,0.30],
+      bA:[98,64,52], bB:[38,22,18],
+      drw:[242,226,214], scm:[36,20,16,0.36]
+    },
+    night: {
+      bg:[17,18,20], bgL:[34,38,48,0.44], bgT:[8,9,11,0.55],
+      surf:[24,26,30], surfP:[16,17,20],
+      op:[44,47,54], opP:[34,37,43],
+      eqBg:[242,242,238], eqFg:[17,18,20],
+      ink:[242,242,238], expr:[152,157,166], mut:[104,109,118],
+      hair:[242,242,238,0.26], hairS:[242,242,238,0.11],
+      shC:[0,0,0,0.52], shE:[0,0,0,0.68],
+      bA:[255,255,255], bB:[164,168,174],
+      drw:[22,24,28], scm:[0,0,0,0.62]
+    }
+  };
+
+  let curSky = Number(prefs.sky) || 0;
+  let targetSky = curSky;
+  let skyRafId = null;
+
+  function renderSkyExact(v) {
+    const r = document.documentElement.style;
+    let a, b, t;
+    if (v <= 50) { a = SKY.day; b = SKY.shaam; t = v / 50; }
+    else { a = SKY.shaam; b = SKY.night; t = (v - 50) / 50; }
+
+    r.setProperty('--bg', lerpRgb(a.bg, b.bg, t));
+    r.setProperty('--bg-light', lerpRgba(a.bgL, b.bgL, t));
+    r.setProperty('--bg-tint', lerpRgba(a.bgT, b.bgT, t));
+    r.setProperty('--surface', lerpRgb(a.surf, b.surf, t));
+    r.setProperty('--surface-press', lerpRgb(a.surfP, b.surfP, t));
+    r.setProperty('--op-bg', lerpRgb(a.op, b.op, t));
+    r.setProperty('--op-press', lerpRgb(a.opP, b.opP, t));
+    r.setProperty('--eq-bg', lerpRgb(a.eqBg, b.eqBg, t));
+    r.setProperty('--eq-fg', lerpRgb(a.eqFg, b.eqFg, t));
+    r.setProperty('--ink', lerpRgb(a.ink, b.ink, t));
+    r.setProperty('--ink-expr', lerpRgb(a.expr, b.expr, t));
+    r.setProperty('--ink-muted', lerpRgb(a.mut, b.mut, t));
+    r.setProperty('--hair', lerpRgba(a.hair, b.hair, t));
+    r.setProperty('--hair-soft', lerpRgba(a.hairS, b.hairS, t));
+    r.setProperty('--sh-cast', lerpRgba(a.shC, b.shC, t));
+    r.setProperty('--sh-eq', lerpRgba(a.shE, b.shE, t));
+    r.setProperty('--bead-a', lerpRgb(a.bA, b.bA, t));
+    r.setProperty('--bead-b', lerpRgb(a.bB, b.bB, t));
+    r.setProperty('--drawer-bg', lerpRgb(a.drw, b.drw, t));
+    r.setProperty('--scrim', lerpRgba(a.scm, b.scm, t));
+  }
+
+  function stepSkyLoop() {
+    const diff = targetSky - curSky;
+    if (Math.abs(diff) < 0.08) {
+      curSky = targetSky;
+      renderSkyExact(curSky);
+      skyRafId = null;
+      return;
+    }
+    curSky += diff * 0.16;
+    renderSkyExact(curSky);
+    skyRafId = requestAnimationFrame(stepSkyLoop);
+  }
+
+  function updateSkyLabels(v) {
+    document.getElementById('topSkySlider').value = v;
+    document.getElementById('setSkySlider').value = v;
+    const phase = v < 22 ? 'Day' : (v < 42 ? 'Afternoon' : (v < 65 ? 'Shaam' : (v < 85 ? 'Evening' : 'Night')));
+    document.getElementById('skyPhaseLbl').textContent = `${phase} (${Math.round(v)}%)`;
+  }
+
+  function onSkySlide(val) {
+    targetSky = Math.max(0, Math.min(100, Number(val) || 0));
+    prefs.sky = targetSky;
+    savePrefs();
+    updateSkyLabels(targetSky);
+    resetSkyAutoDissolve();
+    if (!skyRafId) skyRafId = requestAnimationFrame(stepSkyLoop);
+  }
+
+  /* ===== LIQUID DROPLET GESTURE ON TOP-RIGHT ≡ BUTTON (15s Auto-Dissolve) ===== */
+  const menuBtn = document.getElementById('menuOrbBtn');
+  const skyPill = document.getElementById('skyDropPill');
+  const gooBridge = document.getElementById('gooBridge');
+  let skyHideTimer = null;
+  let pressTimer = null;
+  let startX = 0;
+  let gestureConsumed = false;
+
+  function openSkyDroplet() {
+    tick(660, 0.016, 0.025);
+    gooBridge.classList.add('pulse');
+    skyPill.classList.add('open');
+    setTimeout(() => gooBridge.classList.remove('pulse'), 300);
+    resetSkyAutoDissolve();
+  }
+
+  function dissolveSkyDroplet() {
+    clearTimeout(skyHideTimer);
+    gooBridge.classList.add('pulse');
+    skyPill.classList.remove('open');
+    setTimeout(() => gooBridge.classList.remove('pulse'), 300);
+  }
+
+  function resetSkyAutoDissolve() {
+    clearTimeout(skyHideTimer);
+    if (skyPill.classList.contains('open')) {
+      skyHideTimer = setTimeout(dissolveSkyDroplet, 15000);
+    }
+  }
+
+  menuBtn.addEventListener('pointerdown', (e) => {
+    startX = e.clientX;
+    gestureConsumed = false;
+    menuBtn.classList.add('holding');
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => {
+      gestureConsumed = true;
+      openSkyDroplet();
+    }, 320);
+  });
+
+  menuBtn.addEventListener('pointermove', (e) => {
+    if (!menuBtn.classList.contains('holding')) return;
+    if (e.clientX - startX < -18 && !gestureConsumed) {
+      clearTimeout(pressTimer);
+      gestureConsumed = true;
+      openSkyDroplet();
+    }
+  });
+
+  menuBtn.addEventListener('pointerup', () => {
+    clearTimeout(pressTimer);
+    menuBtn.classList.remove('holding');
+    if (!gestureConsumed) openDrawer('settings');
+  });
+  menuBtn.addEventListener('pointercancel', () => {
+    clearTimeout(pressTimer);
+    menuBtn.classList.remove('holding');
+  });
+
+  /* ===== SOUND & TOAST ===== */
   function tick(pitch = 680, dur = 0.015, vol = 0.026) {
     if (prefs.haptic && navigator.vibrate) {
       try { navigator.vibrate(6); } catch (e) {}
@@ -659,6 +888,7 @@
     t._t = setTimeout(() => t.classList.remove('show'), 1600);
   }
 
+  /* ===== MATH ENGINE ===== */
   function cleanFloat(n) {
     if (!isFinite(n)) return NaN;
     if (Math.abs(n) < 1e-12) return 0;
@@ -829,7 +1059,7 @@
       mainEl.textContent = '0';
       mainEl.style.fontSize = '64px';
       prevEl.textContent = '';
-      bead.style.left = '14%';
+      bead.style.left = '16%';
       return;
     }
 
@@ -839,7 +1069,7 @@
       mainEl.textContent = resStr;
       prevEl.textContent = '';
       sizeMainText(mainEl, resStr.length);
-      bead.style.left = '86%';
+      bead.style.left = '84%';
       if (animatePop) {
         mainEl.classList.remove('pop');
         void mainEl.offsetWidth;
@@ -879,11 +1109,7 @@
 
   function pressDigit(d) {
     tick(710, 0.013, 0.022);
-    if (justEvaluated) {
-      expr = '';
-      lastExprShown = '';
-      justEvaluated = false;
-    }
+    if (justEvaluated) { expr = ''; lastExprShown = ''; justEvaluated = false; }
     const lastSeg = expr.split(/[+\-*/]/).pop() || '';
     if (lastSeg === '0' && d === '0') return;
     if (lastSeg === '0' && d !== '.') expr = expr.slice(0, -1) + d;
@@ -893,13 +1119,7 @@
 
   function pressDot() {
     tick(760, 0.013, 0.022);
-    if (justEvaluated) {
-      expr = '0.';
-      lastExprShown = '';
-      justEvaluated = false;
-      updateDisplay();
-      return;
-    }
+    if (justEvaluated) { expr = '0.'; lastExprShown = ''; justEvaluated = false; updateDisplay(); return; }
     const lastSeg = expr.split(/[+\-*/]/).pop() || '';
     if (lastSeg.includes('.')) return;
     if (/%$/.test(expr)) expr += '*0.';
@@ -961,27 +1181,18 @@
     if (m) {
       const prefix = m[1];
       const num = m[2];
-      if (!prefix) {
-        expr = num.startsWith('-') ? num.slice(1) : '-' + num;
-      } else if (prefix.endsWith('+')) {
-        expr = prefix.slice(0, -1) + '-' + num;
-      } else if (prefix.endsWith('-')) {
-        expr = prefix.slice(0, -1) + '+' + num;
-      } else if (num.startsWith('(-') && num.endsWith(')')) {
-        expr = prefix + num.slice(2, -1);
-      } else {
-        expr = prefix + '(-' + num + ')';
-      }
+      if (!prefix) expr = num.startsWith('-') ? num.slice(1) : '-' + num;
+      else if (prefix.endsWith('+')) expr = prefix.slice(0, -1) + '-' + num;
+      else if (prefix.endsWith('-')) expr = prefix.slice(0, -1) + '+' + num;
+      else if (num.startsWith('(-') && num.endsWith(')')) expr = prefix + num.slice(2, -1);
+      else expr = prefix + '(-' + num + ')';
     }
     updateDisplay();
   }
 
   function backspace() {
     tick(440, 0.015, 0.024);
-    if (justEvaluated) {
-      clearAll();
-      return;
-    }
+    if (justEvaluated) { clearAll(); return; }
     if (!expr) return;
     expr = expr.slice(0, -1);
     updateDisplay();
@@ -1056,9 +1267,7 @@
       if (e.changedTouches.length === 1) {
         const dx = e.changedTouches[0].clientX - sx;
         const dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-          backspace();
-        }
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) backspace();
       }
     }, { passive: true });
   })();
@@ -1109,8 +1318,8 @@
   }
 
   function applyPrefs() {
-    document.documentElement.setAttribute('data-theme', prefs.dark ? 'dark' : 'light');
-    document.getElementById('tglDark').classList.toggle('on', !!prefs.dark);
+    renderSkyExact(curSky);
+    updateSkyLabels(prefs.sky || 0);
     document.getElementById('tglInFmt').classList.toggle('on', !!prefs.inFormat);
     document.getElementById('tglSound').classList.toggle('on', !!prefs.sound);
     document.getElementById('tglHaptic').classList.toggle('on', !!prefs.haptic);

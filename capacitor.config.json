@@ -1,1 +1,9 @@
+{
+  "appId": "com.suraj.procalc",
+  "appName": "Pro Calc",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ECECE8"
+  }
+}
 
